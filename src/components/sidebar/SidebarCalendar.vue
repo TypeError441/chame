@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 
 import { useStats, useSchool } from "../../composables/settings";
 import { parsePeriod } from "../../composables/tick";
@@ -10,6 +10,17 @@ const schoolName = useSchool();
 const schedules = ref(null);
 const currentSchedule = ref(null);
 
+function calculateTimeString(period) {
+    let startHour = period.start[0] == 0 ? 12 : (period.start[0] > 12 ? period.start[0] - 12 : period.start[0]);
+    let startMinute = `${period.start[1]}`.padStart(2, "0");
+    let startIsAM = period.start[0] > 11 && period.start[0] < 24 ? "PM" : "AM";
+
+    let endHour = period.end[0] == 0 ? 12 : (period.end[0] > 12 ? period.end[0] - 12 : period.end[0]);
+    let endMinute = `${period.end[1]}`.padStart(2, "0");
+    let endIsAM = period.end[0] > 11 && period.end[0] < 24 ? "PM" : "AM";
+
+    return `${startHour}:${startMinute} ${startIsAM} - ${endHour}:${endMinute} ${endIsAM}`;
+}
 watch(schoolName, async () => {
     const data = await import(`../../assets/calendars/${schoolName.value}.json`);
     schedules.value = data.schedules;
@@ -50,7 +61,9 @@ watch(schoolName, async () => {
         v-for="period in currentSchedule.periods"
     >
         <div class="schedule-item-name">{{ parsePeriod(period.name) }}</div>
-        <div class="schedule-item-time">{{ period.start[0] }}:{{ `${period.start[1]}`.padStart(2, "0") }} - {{ period.end[0] }}:{{ `${period.end[1]}`.padStart(2, "0") }}</div>
+        <div class="schedule-item-time">
+            {{ calculateTimeString(period) }}
+        </div>
     </div>
 </div>
 </template>
@@ -67,9 +80,9 @@ watch(schoolName, async () => {
     .schedule-item {
         display: flex;
         flex-direction: row;
-        justify-content: space-around;
+        justify-content: space-between;
         align-items: center;
-        width: 90%;
+        width: 80%;
         margin: 0.75em 0;
 
         .schedule-item-name {

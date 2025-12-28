@@ -25,8 +25,8 @@ const title = computed(() => props.func === "feedback" ? "Feedback" : "Sidebar")
     justify-content: center;
     align-items: center;
     text-align: center;
-    grid-column: span 1;
-    grid-row: span 1;
+    grid-column: span 2;
+    grid-row: span 2;
     padding: 1rem;
     background-color: var(--sidebar-background-color);
     border: none;

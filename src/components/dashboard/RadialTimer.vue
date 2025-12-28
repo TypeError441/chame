@@ -41,7 +41,7 @@ const fill = computed(() => {
 </script>
 
 <template>
-<svg class="radial-timer" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+<svg class="radial-timer" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" :style="`width: ${appearance.piesize}%; max-width: ${appearance.piesize}vh`">
     <path
         :d="d"
         :fill="fill"
@@ -51,8 +51,10 @@ const fill = computed(() => {
 
 <style scoped type="scss">
 .radial-timer {
-    width: 90%;
     aspect-ratio: 1 / 1;
-    max-width: 90vh;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 }
 </style>

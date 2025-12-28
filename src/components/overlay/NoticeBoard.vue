@@ -2,7 +2,7 @@
 import { ref } from "vue";
 
 import { useAppearance, useQuickLinks, useSidebarOpened } from "../../composables/settings";
-import notifications from "../../assets/notifications.json";
+import notificationData from "../../assets/notifications.json";
 
 import OverlayButton from "../overlay/OverlayButton.vue";
 import Notification from "../overlay/Notification.vue";
@@ -10,7 +10,11 @@ import QuickLink from "../overlay/QuickLink.vue";
 import WeatherWidget from "./WeatherWidget.vue";
 import FeedbackModal from "./FeedbackModal.vue";
 
-const notificationIDs = Object.keys(notifications).filter(id => !notifications[id].hidden);
+const props = defineProps({
+    side: String
+});
+
+const notificationIDs = Object.keys(notificationData).filter(id => !notificationData[id].hidden);
 
 const quickLinks = useQuickLinks();
 const appearance = useAppearance();
@@ -33,18 +37,37 @@ function toggleSidebar() {
 
 <template>
 <div class="overlay">
-    <div class="utilities-grid">
+    <div class="grid left">
         <Notification
+            v-if="appearance.notificationSide == 'left'"
             v-for="notificationID in notificationIDs"
             :id="notificationID"
-            :content="notifications[notificationID].content"
+            :content="notificationData[notificationID].content"
         />
 
-        <OverlayButton func="feedback" @feedback="openFeedback" />
-        <OverlayButton func="sidebar" @sidebar="toggleSidebar"/>
-        <WeatherWidget v-if="appearance.weather"/>
+        <OverlayButton func="feedback" @feedback="openFeedback" v-if="appearance.feedbackButton == 'left'" />
+        <OverlayButton func="sidebar" @sidebar="toggleSidebar" v-if="appearance.sidebarButton == 'left'" />
+        <WeatherWidget v-if="appearance.weather == 'left'"/>
         <QuickLink
-            v-for="link in quickLinks"
+            v-for="link in quickLinks.filter(quickLink => quickLink.side == 'left')"
+            :key="link.id"
+            :title="link.title"
+            :url="link.url"
+        />
+    </div>
+    <div class="grid right">
+        <Notification
+            v-if="appearance.notificationSide == 'right'"
+            v-for="notificationID in notificationIDs"
+            :id="notificationID"
+            :content="notificationData[notificationID].content"
+        />
+
+        <OverlayButton func="feedback" @feedback="openFeedback" v-if="appearance.feedbackButton == 'right'" />
+        <OverlayButton func="sidebar" @sidebar="toggleSidebar" v-if="appearance.sidebarButton == 'right'" />
+        <WeatherWidget v-if="appearance.weather == 'right'"/>
+        <QuickLink
+            v-for="link in quickLinks.filter(quickLink => quickLink.side == 'right')"
             :key="link.id"
             :title="link.title"
             :url="link.url"
@@ -61,7 +84,6 @@ function toggleSidebar() {
     position: fixed;
     z-index: 100;
     top: 0;
-    left: 0;
     width: inherit;
     pointer-events: none;
 
@@ -73,20 +95,29 @@ function toggleSidebar() {
         height: 100vh;
         z-index: 50;
         pointer-events: all;
-        background-color: #000000aa;
+        background-color: #000a;
     }
 
-    .utilities-grid {
+    .grid {
+        position: absolute;
         display: grid;
-        grid-template-columns: 5rem 5rem 5rem;
-        grid-auto-rows: 5rem;
+        grid-template-columns: 2rem 2rem 2rem 2rem 2rem 2rem;
+        grid-auto-rows: 2rem;
         grid-auto-flow: row dense;
         gap: 1rem;
-        margin: 1rem 2rem;
-        direction: rtl;
+        margin: 1rem 1rem;
+        width: fit-content;
+        max-height: 100vh;
+        overflow-y: auto;
 
-        * {
-            direction: ltr;
+        &.right {
+            right: 0;
+            margin: 1rem 2rem;
+            direction: rtl;
+
+            * {
+                direction: ltr;
+            }
         }
     }
 }
