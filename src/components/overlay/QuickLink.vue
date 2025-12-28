@@ -1,5 +1,9 @@
 
 <script setup>
+import { useAppearance } from '../../composables/settings';
+
+const appearance = useAppearance();
+
 const props = defineProps({
     title: String,
     url: String
@@ -7,7 +11,7 @@ const props = defineProps({
 </script>
 
 <template>
-<a class="quick-link" :href="url.startsWith('https://') ? url : 'https://' + url">
+<a class="quick-link" :href="url.startsWith('https://') ? url : 'https://' + url" :target="appearance.newtabquicklinks ? '_blank' : ''">
     <img :src="'https://www.google.com/s2/favicons?domain=' + url + '&sz=128'" alt="">
     <p class="quick-link-tooltip">{{ title }}</p>
 </a>
@@ -20,8 +24,8 @@ const props = defineProps({
     justify-content: center;
     align-items: center;
     text-align: center;
-    grid-column: span 1;
-    grid-row: span 1;
+    grid-column: span 2;
+    grid-row: span 2;
     padding: 1rem;
     background-color: var(--sidebar-background-color);
     border: none;

@@ -1,5 +1,12 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
+
+import { useAppearance, useCustomtheme } from "../../composables/settings";
+
+import themes from "../../assets/themes.json";
+
+const appearance = useAppearance();
+const customtheme = useCustomtheme();
 
 const data = ref(null);
 const temp = ref(null);
@@ -21,12 +28,31 @@ onMounted(async () => {
         errorMsg.value = typeof err === "string" ? err : err.message;
     }
 });
+
+function openWeather() {
+    if (appearance.newtabquicklinks) {
+        window.open("https://weather.com/weather/today/", "_blank");
+    } else {
+        window.location.href = "https://weather.com/weather/today/";
+    }
+}
+
+const textBrightness = computed(() => {
+    const theme = appearance.theme === "custom" ? customtheme : themes[appearance.theme];
+    const value = Math.max(
+        0,
+        Math.min(15, Math.floor(Number(theme.imageOnBgBrightness) * 16))
+    );
+
+    const hex = value.toString(16);
+    return `#${hex.repeat(6)}`;
+});
 </script>
 
 <template>
-<div class="weather">
-    {{ temp }}{{ errorMsg }}°F 
-</div>
+<button class="weather" :style="`color: ${textBrightness}`" @click="openWeather">
+    {{ temp }}°F{{ errorMsg }}
+</button>
 </template>
 
 <style scoped type="scss">
@@ -35,12 +61,19 @@ onMounted(async () => {
     justify-content: space-between;
     align-items: center;
     flex-direction: row;
-    grid-column: span 2;
-    grid-row: span 1;
+    grid-column: span 4;
+    grid-row: span 2;
     padding: 1rem;
     background-color: var(--sidebar-background-color);;
     border: none;
     border-radius: 1rem;
     font-size: 2rem;
+    cursor: pointer;
+    color: black;
+    pointer-events: all;
+
+    &.white {
+        color: white;
+    }
 }
 </style>

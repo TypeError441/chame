@@ -1,12 +1,42 @@
 {
-    "'Inter', sans-serif": "Sans Serif",
-    "'Roboto', sans-serif": "Bell.plus font",
-    "'Verdana', sans-serif": "Verdana",
-    "'Tahoma', sans-serif": "Tahoma",
-    "'Trebuchet MS', sans-serif": "Trebuchet MS",
-    "'Times New Roman', serif": "Times New Roman",
-    "'Georgia', serif": "Georgia",
-    "'Garamond', serif": "Garamond",
-    "'Courier New', monospace": "Courier New",
-    "'Wingdings', sans-serif": "Wingdings"
+    "'Inter', sans-serif": {
+        "name": "Sans Serif",
+        "hidden": false
+    },
+    "'Roboto', sans-serif": {
+        "name": "Bell.plus font",
+        "hidden": false
+    },
+    "'Verdana', sans-serif": {
+        "name": "Verdana",
+        "hidden": false
+    },
+    "'Tahoma', sans-serif": {
+        "name": "Tahoma",
+        "hidden": false
+    },
+    "'Trebuchet MS', sans-serif": {
+        "name": "Trebuchet MS",
+        "hidden": false
+    },
+    "'Times New Roman', serif": {
+        "name": "Times New Roman",
+        "hidden": false
+    },
+    "'Georgia', serif": {
+        "name": "Georgia",
+        "hidden": false
+    },
+    "'Garamond', serif": {
+        "name": "Garamond",
+        "hidden": false
+    },
+    "'Courier New', monospace": {
+        "name": "Courier New",
+        "hidden": false
+    },
+    "'Wingdings', sans-serif": {
+        "name": "Wingdings",
+        "hidden": false
+    }
 }

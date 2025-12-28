@@ -1,20 +1,20 @@
 <script setup>
-import { ref } from "vue";
+import { useNotifications } from "../../composables/settings";
+
+const notifications = useNotifications();
 
 const props = defineProps({
     content: String,
     id: String
 });
-const hidden = ref(localStorage.getItem(props.id) == 1);
 
 function disable() {
-    localStorage.setItem(props.id, 1);
-    hidden.value = true;
+    notifications[props.id] = true;
 }
 </script>
 
 <template>
-<div :id="props.id" class="notification" v-if="!hidden">
+<div :id="props.id" class="notification" v-if="!notifications[props.id]">
     <div class="notification-content">
         <p class="notification-message">{{ content }}</p>
     </div>
@@ -28,8 +28,8 @@ function disable() {
     justify-content: space-between;
     align-items: center;
     flex-direction: row;
-    grid-column: span 3;
-    grid-row: span 1;
+    grid-column: span 6;
+    grid-row: span 2;
     padding: 1rem;
     background-color: var(--sidebar-background-color);;
     border: none;
@@ -52,5 +52,4 @@ function disable() {
         }
     }
 }
-
 </style>

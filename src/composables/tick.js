@@ -128,8 +128,13 @@ export function parsePeriod(period) {
     const parts = period.split(" ");
     if (parts[0] === "Period") {
         const index = Number(parts[1]) - 1;
-        if (!isNaN(index) && index >= 0 && index < periods.value.length) {
-            return periods.value[index];
+        try {
+            if (!isNaN(index) && index >= 0 && index < periods.value.length) {
+                return periods.value[index];
+            }
+        }
+        catch (TypeError) {
+            return period;
         }
     }
     return period;

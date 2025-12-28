@@ -92,15 +92,16 @@ function exit() {
 
         .submit, .exit {
             flex: 1;
+            display: block;
+            padding: 0.75em;
+            width: 100%;
             border: none;
-            padding: 1em;
-            border-radius: 0.5em;
             cursor: pointer;
             margin: 0 0.25em;
 
             &.exit {
-                background-color: #ff4646;
-                color: #ffffff;
+                background-color: #ff5e68;
+                color: white;
 
                 &:hover {
                     background-color: #da3a3a;

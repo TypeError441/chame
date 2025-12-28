@@ -1,5 +1,5 @@
 <script setup>
-import { useQuickLinks } from "../../composables/settings";
+import { useQuickLinks } from "../../../../composables/settings";
 const quickLinks = useQuickLinks();
 
 const props = defineProps({
@@ -19,7 +19,18 @@ const props = defineProps({
     </div>
     <div class="section-quick-link-url">
         <label :for="`input-quick-link-url-${ props.index }}`">URL</label>
-        <input type="text" class="input-quick-link-url" :id="`input-quick-link-url-${ index }}`" v-model.trim="props.quickLink.url" />
+        <input type="text" class="input-quick-link-url" :id="`input-quick-link-url-${ props.index }}`" v-model.trim="props.quickLink.url" />
+    </div>
+    <div class="section-quick-link-side">
+        <label :for="`input-quick-link-side-${ props.index }}`">Side</label>
+        <div class="radio-item">
+            <input type="radio" :id="`input-quick-link-side-${ props.index }-left}`" :name="`quick-link-${props.index}`" value="left" v-model="props.quickLink.side" />
+            <label :for="`input-quick-link-side-${ props.index }-left}`">Left</label>
+        </div>
+        <div class="radio-item">
+            <input type="radio" :id="`input-quick-link-side-${ props.index }-right}`" :name="`quick-link-${props.index}`" value="right" v-model="props.quickLink.side" />
+            <label :for="`input-quick-link-side-${ props.index }-right}`">Right</label>
+        </div>
     </div>
     <button class="remove-quick-link" @click="quickLinks.splice(props.index, 1)">Remove</button>
 </div>
@@ -39,8 +50,14 @@ const props = defineProps({
     padding: 1em;
     width: 80%;
 
-    .section-quick-link-title, .section-quick-link-url {
+    .section-quick-link-title, .section-quick-link-url, .section-quick-link-side {
         width: 100%;
+
+        &.section-quick-link-side {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 1em;
+        }
 
         .input-quick-link-title, .input-quick-link-url {
             background-color: var(--background-color);
@@ -61,6 +78,14 @@ const props = defineProps({
         background-color: #ff5e68;
         color: white;
         cursor: pointer;
+
+        &:hover {
+            background-color: #da3a3a;
+        }
+
+        &:active {
+            background-color: #bd3232;
+        }
     }
 }
 </style>

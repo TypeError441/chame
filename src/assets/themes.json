@@ -1,12 +1,22 @@
 {
     "fall": {
-        "name": "★ Halloween ★",
+        "name": "Fall",
         "secret": "false",
         "backgroundColor": "#201e1c",
         "backgroundImage": "none",
         "color": "#ff9100",
         "sidebarBackgroundColor": "#3d2f23",
         "radialBackgroundColor": "#66564b",
+        "imageOnBgBrightness": "1"
+    },
+    "christmas": {
+        "name": "Christmas",
+        "secret": "false",
+        "backgroundColor": "#111926",
+        "backgroundImage": "none",
+        "color": "#e44130",
+        "sidebarBackgroundColor": "#1d3625",
+        "radialBackgroundColor": "#151f2f",
         "imageOnBgBrightness": "1"
     },
     "default-light": {

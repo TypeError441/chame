@@ -1,28 +1,17 @@
-import { ref, reactive } from 'vue';
+import { ref, reactive } from "vue";
+import { useDefaultAppearance, useDefaultCustomtheme, useDefaultSchool, useDefaultPeriods, useDefaultQuickLinks } from "./default";
 
-const appearance = reactive({
-    theme: "default-light",
-    font: "'Inter', sans-serif",
-    weather: true,
-    pie: true
-});
+const appearance = reactive(useDefaultAppearance());
 
-const customtheme = reactive({
-    backgroundColor: "#f9f9f9",
-    backgroundImage: "",
-    color: "#202124",
-    sidebarBackgroundColor: "#f2f4f8",
-    radialBackgroundColor: "#e5e6eb",
-    imageOnBgBrightness: 0
-});
+const customtheme = reactive(useDefaultCustomtheme());
 
 const sidebarOpened = ref(false);
-const school = ref("egan");
+const school = ref(useDefaultSchool().value);
 
 const stats = reactive({
     now: Date.now(),
     time: 0,
-    tune: 3,
+    tune: 0,
     percent: 0,
     period: reactive({
         start: [0, 0],
@@ -32,22 +21,13 @@ const stats = reactive({
     schedule: "Normal"
 });
 
-const periods = ref([
-    "Period 1",
-    "Period 2",
-    "Period 3",
-    "Period 4",
-    "Period 5",
-    "Period 6",
-    "Period 7"
-]);
+const periods = ref(useDefaultPeriods().value);
 
-const quickLinks = ref([
-    { title: "PowerSchool", url: "https://powerschool.losaltos.k12.ca.us/public/"},
-    { title: "Classroom", url: "https://classroom.google.com/"}
-]);
+const quickLinks = ref(useDefaultQuickLinks().value);
 
 const id = ref(2763);
+
+const notifications = reactive({});
 
 export function useAppearance() {
     return appearance;
@@ -79,4 +59,8 @@ export function useQuickLinks() {
 
 export function useId() {
     return id;
+}
+
+export function useNotifications() {
+    return notifications;
 }

@@ -1,5 +1,5 @@
 <script setup>
-import { useSidebarOpened, useSchool, useStats } from "../../composables/settings";
+import { useSidebarOpened } from "../../composables/settings";
 
 import SidebarCalendar from "./SidebarCalendar.vue";
 import SidebarSelectSchedule from "./SidebarSelectSchedule.vue";
